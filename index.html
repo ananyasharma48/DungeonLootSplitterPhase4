@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="description"
+          content="Track dungeon loot, split treasure among party members,
+          and synchronize saved loot with an external server.">
+
+    <title>Dungeon Loot Splitter</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Dungeon Loot Splitter</h1>
+    </header>
+
+    <main>
+
+        <!-- Party Setup -->
+        <section>
+
+            <h2>Party Setup</h2>
+
+            <label for="partySize">
+                Number of Party Members:
+            </label>
+
+            <input type="number"
+                   id="partySize"
+                   min="1"
+                   step="1"
+                   value="1"
+                   required
+                   aria-describedby="partyMessage">
+
+            <p id="partyMessage" aria-live="polite"></p>
+
+        </section>
+
+        <!-- Add Loot -->
+        <section>
+
+            <h2>Add Loot</h2>
+
+            <label for="lootName">Item Name:</label>
+
+            <input type="text"
+                   id="lootName"
+                   required
+                   aria-describedby="lootMessage">
+
+            <label for="lootValue">Item Value:</label>
+
+            <input type="number"
+                   id="lootValue"
+                   min="0.01"
+                   step="0.01"
+                   required
+                   aria-describedby="lootMessage">
+
+            <label for="lootQuantity">Quantity:</label>
+
+            <input type="number"
+                   id="lootQuantity"
+                   min="1"
+                   step="1"
+                   value="1"
+                   required
+                   aria-describedby="lootMessage">
+
+            <button type="button" id="addLoot">
+                Add Loot
+            </button>
+
+            <p id="lootMessage" aria-live="polite"></p>
+
+        </section>
+
+        <!-- Loot Inventory -->
+        <section>
+
+            <h2>Loot Inventory</h2>
+
+            <p id="emptyMessage">No loot added yet.</p>
+
+            <ul id="lootList"></ul>
+
+            <p>
+                Total Value:
+                <span id="totalValue">0.00</span> gold
+            </p>
+
+        </section>
+
+        <!-- Split Loot -->
+        <section>
+
+            <h2>Split Loot</h2>
+
+            <button type="button" id="splitLoot">
+                Split Loot
+            </button>
+
+            <div id="splitResults" aria-live="polite" hidden>
+
+                <p>
+                    Total Loot Value:
+                    <span id="splitTotal">0.00</span> gold
+                </p>
+
+                <p>
+                    Gold Per Member:
+                    <span id="perMember">0.00</span> gold
+                </p>
+
+                <p>
+                    Remaining Gold:
+                    <span id="remainder">0.00</span>
+                </p>
+
+            </div>
+
+            <p id="splitMessage" aria-live="polite"></p>
+
+        </section>
+
+        <!-- Phase 3: Reset -->
+        <section>
+
+            <h2>Manage Loot</h2>
+
+            <button type="button" id="resetAll">
+                Reset All
+            </button>
+
+            <p id="resetMessage" aria-live="polite"></p>
+
+            <p id="storageMessage" aria-live="polite"></p>
+
+        </section>
+
+        <!-- Phase 4: External Synchronization -->
+        <section>
+
+            <h2>Server Synchronization</h2>
+
+            <button type="button" id="syncServer">
+                Sync to Server
+            </button>
+
+            <button type="button" id="loadServer">
+                Load from Server
+            </button>
+
+            <p id="serverMessage"
+               role="status"
+               aria-live="polite"></p>
+
+        </section>
+
+        <!-- Logic Explanation -->
+        <section class="logic">
+
+            <h2>Logic Explanation</h2>
+
+            <p>
+                I store loot in an array where each item is an
+                object containing its name, value, and quantity.
+                I use an additional variable to store the party size.
+                Before changing the application state, I validate
+                the user's inputs using conditional statements.
+            </p>
+
+            <p>
+                The updateUI() function loops through the loot
+                array to display each item and calculate the total
+                value. It also calculates each party member's
+                share and any remaining gold. Whenever the state
+                changes, saveState() saves the updated information
+                to localStorage before updateUI() refreshes
+                the interface.
+            </p>
+
+            <p>
+                When the page loads, restoreState() retrieves
+                previously saved information from localStorage
+                and validates it before restoring the application.
+            </p>
+
+            <p>
+                The syncToServer() function sends the current
+                application state to an external server through
+                a POST request. The loadFromServer() function
+                retrieves saved information through a GET request
+                and validates the response before updating memory,
+                localStorage, and the interface.
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
