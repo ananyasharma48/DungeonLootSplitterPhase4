@@ -1,0 +1,159 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #171923;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #25283a;
+    padding: 20px;
+    text-align: center;
+}
+
+h1, h2 {
+    color: #f5cf70;
+}
+
+main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+section {
+    background-color: #25283a;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #474c65;
+    min-width: 0;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 5px;
+}
+
+input {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #a9afc5;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+button {
+    background-color: #f5cf70;
+    color: #171923;
+    border: none;
+    padding: 12px 18px;
+    margin-top: 15px;
+    margin-right: 5px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #ffe39b;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #82dfff;
+    outline-offset: 4px;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #555970;
+    overflow-wrap: anywhere;
+}
+
+li button {
+    margin: 0;
+    background-color: #ff9a9a;
+}
+
+#resetAll {
+    background-color: #ff9a9a;
+}
+
+#syncServer {
+    background-color: #8ce6b2;
+}
+
+#loadServer {
+    background-color: #92caff;
+}
+
+.success {
+    color: #8ce6b2;
+    font-weight: bold;
+}
+
+.error {
+    color: #ffaaaa;
+    font-weight: bold;
+}
+
+.info {
+    color: #a8d8ff;
+}
+
+.logic {
+    grid-column: 1 / -1;
+}
+
+[hidden] {
+    display: none;
+}
+
+/* Responsive layout */
+
+@media (max-width: 650px) {
+
+    main {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    li {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
